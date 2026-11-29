@@ -1,0 +1,34 @@
+.admin-main { max-width: 1000px; padding: 0 16px; }
+.admin-main h1 { font-size: 26px; margin: 8px 0; }
+.admin-main h2 { font-size: 20px; margin: 0 0 12px; }
+.admin-main h3 { font-size: 17px; margin: 0 0 8px; }
+.admin-main p { overflow-wrap: anywhere; }
+.admin-card { background: #141414; border: 1px solid #333; border-radius: 12px; padding: 16px; margin: 12px 0; overflow-wrap: anywhere; }
+.admin-card p { white-space: pre-wrap; }
+.admin-main form { display: grid; gap: 12px; }
+.admin-main label { display: grid; gap: 6px; font-size: 14px; color: #ccc; }
+.admin-main input:not([type=checkbox]), .admin-main select, .admin-main textarea { background: #0a0a0a; border: 1px solid #555; border-radius: 7px; padding: 11px; color: #eee; width: 100%; min-width: 0; font: inherit; font-size: 16px; }
+.admin-main textarea { resize: vertical; }
+.admin-main button, #logout { background: #252525; border: 1px solid #555; border-radius: 7px; padding: 10px 14px; min-height: 44px; font: inherit; color: #eee; cursor: pointer; }
+.admin-main button.primary, .admin-main button[aria-current=true] { background: #a9102b; border-color: #d1304c; }
+.admin-main button.danger { color: #ff9a9a; }
+.admin-main button:disabled { opacity: .45; cursor: default; }
+#tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.admin-top, .actions, .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.admin-top { justify-content: space-between; }
+.filters > * { flex: 1 1 150px; }
+.actions { margin-top: 12px; }
+.admin-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 10px; }
+.admin-metric { padding: 14px; background: #151515; border: 1px solid #333; border-radius: 9px; }
+.admin-metric strong { display: block; font-size: 28px; }
+.admin-meta { color: #aaa; font-size: 13px; }
+#status:not(:empty), #login-message:not(:empty) { padding: 10px; border-left: 3px solid #BE102F; background: #151515; white-space: pre-wrap; }
+.admin-main audio { width: 100%; margin-top: 12px; }
+.admin-main a { color: #ff8298; }
+.admin-main .check { display:flex; align-items:center; gap:8px; }
+.admin-main .check input { width:20px; height:20px; }
+.admin-main img { max-width:100%; }
+.admin-main .thumb { max-width: 180px; max-height:120px; object-fit:contain; }
+.admin-main .poll-bar { background:#333; height:7px; border-radius:6px; overflow:hidden; }
+.admin-main .poll-fill { background:#BE102F; height:100%; }
+@media(max-width:600px) { #tabs button { flex:1 1 28%; font-size:14px; } .admin-top h1 { font-size:22px; } .admin-card { padding:12px; } }

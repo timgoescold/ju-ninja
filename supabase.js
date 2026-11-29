@@ -1,4 +1,4 @@
-const backend = window.supabase.createClient('https://spxfogsrrkfqftfcjmjh.supabase.co', 'sb_publishable_8vj5j2V926RMmo7PMBAX6Q_oTWhGKny');
+const backend = window.supabase.createClient('https://spxfogsrrkfqftfcjmjh.supabase.co', 'sb_publishable_8vj5j2V926RMmo7PMBAX6Q_oTWhGKny', document.body.dataset.admin === 'true' ? {auth:{storageKey:'ju-ninja-admin-session',detectSessionInUrl:false}} : {});
 const turnstileKey = '0x4AAAAAAGTiEWiwaqu8siwt';
 let sessionPromise;
 async function existingPlayer()

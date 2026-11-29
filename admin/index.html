@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow"><title>admin · ju-ninja</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-admin="true"><header><a class="wordmark" href="../index.html">ju-ninja / admin</a><button id="logout" hidden>sign out</button></header>
+<main class="admin-main">
+<section id="login" class="admin-card" hidden><h1>developer login</h1><p>private dashboard</p><form id="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary">sign in</button></form><p id="login-message" role="status"></p></section>
+<section id="dashboard" hidden><nav id="tabs" aria-label="Dashboard sections"></nav><div class="admin-top"><h1 id="section-title"></h1><button id="refresh">refresh</button></div><p id="status" role="status"></p><div id="content"></div></section>
+<p id="boot-message" role="status">checking session...</p>
+</main>
+<div id="human-check" hidden role="dialog" aria-modal="true" aria-labelledby="human-title"><div class="human-panel"><h2 id="human-title">you human?</h2><div id="human-widget"></div><button type="button" id="human-cancel">cancel</button></div></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase.js"></script><script src="../devlog-render.js"></script><script src="admin.js"></script></body></html>

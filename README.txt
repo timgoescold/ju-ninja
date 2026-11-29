@@ -1,17 +1,4 @@
-JU-NINJA WEBSITE UPDATE
-
-Replace your existing index.html and style.css with these updated versions.
-Keep script.js as included; the community feature IDs have not changed.
-
-IMPORTANT IMAGE NAME:
-This HTML expects your gameplay image at:
-images/gameplay.png
-
-If your image has a different extension (for example .jpg or .webp), change
-the filename in the img src line near the top of index.html.
-
-Keep your logo at:
-images/ju-ninja-logo.png
-
-The download button is currently a visual button only. To make it download
-the game, it will need to be connected to your actual build/download URL.
+JU-NINJA WEBSITE
+Static HTML/CSS/JavaScript website backed by Supabase. Public devlogs are loaded
+from Supabase; administrative tools are at /admin/. Deployment uses the existing
+GitHub Pages configuration and CNAME. Never put secret credentials in this site.
