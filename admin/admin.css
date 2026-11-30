@@ -32,3 +32,13 @@
 .admin-main .poll-bar { background:#333; height:7px; border-radius:6px; overflow:hidden; }
 .admin-main .poll-fill { background:#BE102F; height:100%; }
 @media(max-width:600px) { #tabs button { flex:1 1 28%; font-size:14px; } .admin-top h1 { font-size:22px; } .admin-card { padding:12px; } }
+
+.statistics-chart {display:grid;gap:8px;margin:16px 0 22px;}
+.statistics-line {display:grid;grid-template-columns:52px minmax(40px,1fr) 56px;align-items:center;gap:8px;font-size:13px;}
+.statistics-line strong{text-align:right;font-variant-numeric:tabular-nums;}
+.statistics-scroll {overflow-x:auto;max-width:100%;border:1px solid #333;border-radius:8px;}
+.statistics-table {border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.statistics-table th,.statistics-table td {text-align:right;padding:10px;border-bottom:1px solid #333;}
+.statistics-table th:first-child,.statistics-table td:first-child {position:sticky;left:0;text-align:left;background:#1b1b1b;}
+.statistics-table th {color:#bbb;}
+.admin-metric .admin-meta {margin-top:5px;}
