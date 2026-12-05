@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ju-ninja</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="speedruns.css">
 </head>
 <body>
 
@@ -31,6 +32,35 @@
             </a>
         </section>
 
+        <div class="run-tabs" role="tablist" aria-label="Community activities">
+            <button id="tab-runs" role="tab" type="button" aria-selected="true" aria-controls="speedrun-panel">speedruns</button>
+            <button id="tab-questions" role="tab" type="button" aria-selected="false" aria-controls="questions-panel" tabindex="-1">questions</button>
+        </div>
+        <section id="speedrun-panel" class="run-panel" role="tabpanel" aria-labelledby="tab-runs">
+            <p class="eyebrow">THE LEADERBOARD</p>
+            <h2>how fast can you go?</h2>
+            <p class="run-note">pick a level. beat a time. prove it with a video.</p>
+            <div class="run-toolbar"><label for="run-level">level<select id="run-level" disabled></select></label><button id="run-refresh" class="run-button" type="button">refresh</button></div>
+            <div class="run-board"><div class="run-head" aria-hidden="true"><span>rank</span><span>player</span><span>time</span><span>proof</span></div><div id="run-list" class="run-list" tabindex="0" aria-label="Verified runs, fastest first"></div></div>
+            <button id="run-more" class="run-button run-more" type="button" hidden>load more runs ↓</button>
+            <p id="run-status" class="run-status" role="status">loading leaderboard...</p>
+            <div class="run-actions"><button id="run-open" class="run-button run-primary" type="button" disabled>submit a run</button><button id="run-my" class="run-button" type="button">my submissions</button></div>
+            <form id="run-form" class="run-form" hidden>
+                <h3>submit your run</h3>
+                <label>level<select id="run-submit-level" required></select></label>
+                <label>player name<input id="run-name" maxlength="40" placeholder="your username" required autocomplete="nickname"></label>
+                <label>completion time<input id="run-time" maxlength="20" placeholder="1:23.456" required autocomplete="off"></label>
+                <label>video link<input id="run-video" type="url" maxlength="1000" placeholder="https://www.youtube.com/watch?v=..." required></label>
+                <label>game version (if known)<input id="run-version" maxlength="60" placeholder="e.g. 0.2.0"></label>
+                <p class="run-note">Record the entire run, including the start and finish timer. Use an accessible YouTube (public or unlisted), Twitch clip/VOD or public Vimeo video. No edited or spliced runs. Times are manually verified before publication.</p>
+                <label class="run-check"><input type="checkbox" id="run-consent" required><span>This is my run. I agree that my player name, verified time, level, game version and video link may be displayed publicly after review. <a href="privacy.html#speedruns" target="_blank" rel="noopener">Privacy terms</a>.</span></label>
+                <p class="run-note">Your unfinished form is backed up in this browser. Keep your browser session to check review status.</p>
+                <div class="run-actions"><button id="run-send" class="run-button run-primary" type="submit">send for review</button><button id="run-cancel" class="run-button" type="button">close</button><button id="run-discard" class="run-button" type="button">discard draft</button></div>
+                <p id="run-submit-status" class="run-status" role="status"></p>
+            </form>
+            <div id="run-mine" class="run-mine" hidden><h3>my submissions</h3><p id="run-mine-status" class="run-status" role="status"></p><div id="run-mine-list"></div><button id="run-mine-more" class="run-button run-more" type="button" hidden>load more submissions ↓</button></div>
+        </section>
+        <div id="questions-panel" role="tabpanel" aria-labelledby="tab-questions" hidden>
         <p id="community-loading" class="form-message">loading community stuff...</p>
         <section class="community" id="community" hidden>
             <div class="card-topline rotation-header">
@@ -129,6 +159,7 @@
             </div>
             <div class="rotation-track"><div id="rotation-progress"></div></div>
         </section>
+        </div><!-- questions-panel -->
         <section id="community-stats" class="community-stats" hidden>
             <h3>people are actually doing stuff.</h3>
             <div class="stats-grid"><div><strong id="stats-downloads">—</strong><span>downloads</span></div><div><strong id="stats-votes"></strong><span>votes</span></div><div><strong id="stats-answers"></strong><span>answers</span></div><div><strong id="stats-voices"></strong><span>recordings</span></div></div>
@@ -171,6 +202,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
     <script src="script.js"></script>
+    <script src="speedrun-common.js"></script>
+    <script src="speedruns.js"></script>
     <script src="devlog-render.js"></script>
     <script src="devlog.js"></script>
 <script src="traffic.js" defer></script>
