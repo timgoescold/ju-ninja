@@ -20,7 +20,7 @@ function errorMessage(e, table) {
     return e.code==='23505'?"you've already had your say on this one.":(!navigator.onLine||e instanceof TypeError)?'the internet is being difficult. try again.':'something broke. try again in a bit.';
 }
 async function downloadStats() {
-    try { const url=document.querySelector('.download-button').href; if(!url.endsWith('/download'))return; const response=await fetch(url.replace(/\/download$/,'/stats'),{cache:'no-store'}); if(!response.ok)throw new Error('download stats unavailable'); const data=await response.json(); if(!Number.isSafeInteger(data.downloads)||data.downloads<0)throw new Error('invalid count'); message('stats-downloads',data.downloads.toLocaleString()); } catch(e){console.error(e);}
+    try { const url='https://ju-ninja-downloads.tolsen056.workers.dev/download'; const response=await fetch(url.replace(/\/download$/,'/stats'),{cache:'no-store'}); if(!response.ok)throw new Error('download stats unavailable'); const data=await response.json(); if(!Number.isSafeInteger(data.downloads)||data.downloads<0)throw new Error('invalid count'); message('stats-downloads',data.downloads.toLocaleString()); } catch(e){console.error(e);}
 }
 async function stats() {
     downloadStats();

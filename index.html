@@ -6,6 +6,7 @@
     <title>ju-ninja</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="speedruns.css">
+    <link rel="stylesheet" href="platform-download.css">
 </head>
 <body>
 
@@ -26,10 +27,22 @@
         <section class="game">
             <img class="game-image" src="images/gameplay.png" alt="Ju-Ninja gameplay">
 
-            <a class="download-button" href="https://ju-ninja-downloads.tolsen056.workers.dev/download">
-                <strong>DOWNLOAD THE GAME ↓</strong>
-                <span>current build · free · very much a work in progress</span>
-            </a>
+            <details class="platform-picker">
+                <summary class="download-button"><strong>DOWNLOAD THE GAME ↓</strong><span>current build · free · very much a work in progress</span></summary>
+                <div class="platform-options">
+                    <a class="download-button" href="https://ju-ninja-downloads.tolsen056.workers.dev/download?platform=windows"><strong>Windows</strong><span>64-bit · installer (.exe)</span></a>
+                    <a class="download-button" href="https://ju-ninja-downloads.tolsen056.workers.dev/download?platform=linux"><strong>Linux</strong><span>64-bit · portable (.tar.gz)</span></a>
+                    <p>Linux: extract the archive, then launch the game. See the included README.</p>
+                    <div class="linux-verification">
+                        <strong>verify your linux download</strong>
+                        <p>OpenPGP signature and SHA-256 checksum. Verify using a trusted copy of our public key.</p>
+                        <a href="https://downloads.ju-ninja.com/JU-NINJA-Linux.tar.gz.asc">signature</a> ·
+                        <a href="https://downloads.ju-ninja.com/JU-NINJA-Linux.sha256">checksum</a> ·
+                        <a href="https://downloads.ju-ninja.com/JU-NINJA-public-key.asc">public key</a> ·
+                        <a href="verify-linux.html">verification instructions</a>
+                    </div>
+                </div>
+            </details>
         </section>
 
         <div class="run-tabs" role="tablist" aria-label="Community activities">

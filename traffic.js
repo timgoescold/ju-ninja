@@ -12,7 +12,7 @@
     record(metric);
     let lastClick = -Infinity;
     function click(e) {
-        if(!e.isTrusted || !e.target.closest?.('.download-button')) return;
+        if(!e.isTrusted || !e.target.closest?.('a.download-button')) return;
         if(e.type==='auxclick' && e.button!==1) return;
         const t = performance.now();
         if(t-lastClick<3000) return;

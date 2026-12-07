@@ -22,7 +22,7 @@ window.juStatisticsView = async function(root, ui) {
                 if(!r.ok)throw new Error('HTTP '+r.status);
                 const d=await r.json();
                 if(!Number.isSafeInteger(d.downloads)||d.downloads<0)throw new Error('Invalid total');
-                return {downloads:d.downloads,history:null};
+                return {downloads:d.downloads,windows_downloads:d.windows_downloads,linux_downloads:d.linux_downloads,history:null};
             } catch(e) {console.warn('Download total unavailable:',e);return {downloads:null,history:null};}
         }
     }
@@ -56,7 +56,7 @@ window.juStatisticsView = async function(root, ui) {
     if(!workerHistory)summary.append(node('p','Automatic daily downloads unavailable. Check the Worker deployment and admin login, then refresh. Manual counts remain separate.','admin-meta'));
     else summary.append(node('p','Automatic tracking began '+downloadData.started_day+' (first day may be partial). The November 30 seed is 3; earlier untracked days are unknown.','admin-meta'));
     const total=card(root,'all-time totals');
-    grid(total,[['Downloads',downloads,'Cloudflare download counter'],['Votes',t.votes],['Written answers',t.answers],['Voice recordings',t.recordings],['Devlog comments',t.comments],['Community contributions',Number(t.votes)+Number(t.answers)+Number(t.recordings)+Number(t.comments)],['Questions',t.questions],['Active questions',t.active_questions],['Poll options',t.poll_options],['Published devlogs',t.published_posts],['Draft devlogs',t.draft_posts],['Page views',Number(t.home_views)+Number(t.devlog_views)+Number(t.privacy_views),'Since statistics install'],['Home views',t.home_views],['Devlog views',t.devlog_views],['Privacy views',t.privacy_views],['Download clicks',t.download_clicks,'Since statistics install']]);
+    grid(total,[['Total downloads',downloads,'Cloudflare download counter'],['Windows downloads',downloadData.windows_downloads,'Includes all pre-Linux downloads'],['Linux downloads',downloadData.linux_downloads,'Since Linux launch'],['Votes',t.votes],['Written answers',t.answers],['Voice recordings',t.recordings],['Devlog comments',t.comments],['Community contributions',Number(t.votes)+Number(t.answers)+Number(t.recordings)+Number(t.comments)],['Questions',t.questions],['Active questions',t.active_questions],['Poll options',t.poll_options],['Published devlogs',t.published_posts],['Draft devlogs',t.draft_posts],['Page views',Number(t.home_views)+Number(t.devlog_views)+Number(t.privacy_views),'Since statistics install'],['Home views',t.home_views],['Devlog views',t.devlog_views],['Privacy views',t.privacy_views],['Download clicks',t.download_clicks,'Since statistics install']]);
     const mod=card(root,'moderation');
     grid(mod,[['Pending public answers',t.pending_answers],['Approved public answers',t.approved_answers],['Private answers',t.private_answers],['Pending recordings',t.pending_recordings],['Approved recordings',t.approved_recordings],['Rejected recordings',t.rejected_recordings],['Pending comments',t.pending_comments],['Approved comments',t.approved_comments],['Hidden comments',t.hidden_comments]]);
     const hist=card(root,'daily history');
