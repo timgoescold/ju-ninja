@@ -85,12 +85,15 @@ async function submit(table, values, id) {
 el('answer-form').onsubmit=async e=>{e.preventDefault(); if(busy||completed.has(current()?.id))return; const q=current(), text=el('answer-input').value.trim(); if(!text)return; if(await submit('answers',{question_id:q.id,answer_text:text,visibility:document.querySelector('input[name="sharing"]:checked').value},'answer-message')) { completed.add(q.id); drafts.delete(q.id); el('answer-input').value=''; }};
 el('poll-form').onsubmit=async e=>{e.preventDefault(); if(busy||completed.has(current()?.id))return; const q=current(), selected=document.querySelector('input[name="poll"]:checked'); if(!selected){message('poll-message','pick one first.');return;} await submit('votes',{question_id:q.id,option_id:selected.value},'poll-message'); if(current()===q&&completed.has(q.id))message('poll-status','ALREADY VOTED'); try{await results(q);}catch(e){console.error(e);}};
 let voiceFile, recordedDuration, recording = false, recorder, stream, context, frame, stopTimer, started;
+const waveTheme = getComputedStyle(document.documentElement);
+const waveActiveColor = waveTheme.getPropertyValue('--accent').trim();
+const waveIdleColor = waveTheme.getPropertyValue('--text-secondary').trim();
 function drawWave(analyser) {
     const canvas = el('voice-wave'), ctx = canvas.getContext('2d');
     const samples = analyser ? new Uint8Array(analyser.fftSize) : null;
     if (analyser) analyser.getByteTimeDomainData(samples);
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.strokeStyle = analyser ? '#BE102F' : '#666666'; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.strokeStyle = analyser ? waveActiveColor : waveIdleColor; ctx.lineWidth = 2; ctx.beginPath();
     for(let x=0;x<canvas.width;x++) {
         const y = samples ? samples[Math.floor(x*samples.length/canvas.width)]/255*canvas.height : canvas.height/2;
         if(x===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
